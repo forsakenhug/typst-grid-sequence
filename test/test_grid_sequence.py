@@ -39,6 +39,15 @@ class GridSequenceTest(unittest.TestCase):
     def test_numbering_is_local_to_each_grid(self):
         self.assertEqual(self.group("independent"), {"A": 1})
 
+    def test_table_control_reproduces_context_order(self):
+        self.assertEqual(self.group("table-control"), {"A": 2, "B": 1, "C": 3})
+
+    def test_table_rowspan_follows_source_order(self):
+        self.assertEqual(self.group("table-rowspan"), {"A": 1, "B": 2, "C": 3})
+
+    def test_table_skip_header_and_custom_start(self):
+        self.assertEqual(self.group("table-header"), {"A": 5, "B": 6})
+
     def test_documented_entry_point_compiles_with_default_labels(self):
         with tempfile.TemporaryDirectory(dir=ROOT / ".qa") as temp:
             output = Path(temp, "example.pdf")

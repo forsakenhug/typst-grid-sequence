@@ -4,13 +4,7 @@
 
 #let default-label(n, body) = [*#numbering("1.", n)* #body]
 
-#let numbered-grid(
-  entries,
-  columns: 2,
-  start: 1,
-  label: default-label,
-  ..layout,
-) = {
+#let numbered-cells(entries, start, label, make-cell) = {
   let next = start
   let cells = ()
   for entry in entries {
@@ -19,7 +13,15 @@
       body = label(next, body)
       next += 1
     }
-    cells.push(grid.cell(rowspan: entry.rowspan, colspan: entry.colspan, body))
+    cells.push(make-cell(rowspan: entry.rowspan, colspan: entry.colspan, body))
   }
-  grid(columns: columns, ..layout, ..cells)
+  cells
+}
+
+#let numbered-grid(entries, columns: 2, start: 1, label: default-label, ..layout) = {
+  grid(columns: columns, ..layout, ..numbered-cells(entries, start, label, grid.cell))
+}
+
+#let numbered-table(entries, columns: 2, start: 1, label: default-label, ..layout) = {
+  table(columns: columns, ..layout, ..numbered-cells(entries, start, label, table.cell))
 }
